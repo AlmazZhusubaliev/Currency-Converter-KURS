@@ -20,9 +20,8 @@
 - **CSS3** — CSS Grid, Flexbox, Media Queries, выровненные колонки цифр (`tabular-nums`), адаптивные карточки.
 - **JavaScript (ES6+)** — асинхронные запросы `fetch` (`async/await`), обработка ошибок `try/catch`, работа с DOM и `localStorage`.
 - **API:** [ExchangeRate-API](https://www.exchangerate-api.com/) (`v6/{API_KEY}/latest/USD`).
-- **Дизайн:** авторский макет в [Figma](ССЫЛКА_НА_ТВОЙ_МАКЕТ_FIGMA).
-- **Презентация:** [QuoteBook — слова, к
-которым возвращаются](https://drive.google.com/file/d/1Cvsh3jomZGnzJXWhXHzeI1pzq5yLuuZq/view?usp=sharing) 
+- **Дизайн:** авторский макет в [Figma](https://www.figma.com/design/uQEUqK1NYK5qhBf6O3i3Jt/%D0%9A%D0%BE%D0%BD%D0%B2%D0%B5%D1%80%D1%82%D0%B5%D1%80-%D0%B2%D0%B0%D0%BB%D1%8E%D1%82?node-id=0-1&p=f&t=rBpeaonQBx5Zf5PB-0).
+- **Презентация:** [Курс - конвертер валют](https://drive.google.com/file/d/1YB0IPSKvcRM-u3FzEQ_tI9ZeSnsD_-pX/view?usp=sharing) 
 
 ---
 
