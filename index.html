@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style (6).css">
   <link rel="shortcut icon" href="DOLLAR.png" type="image/x-icon">
 </head>
 <body>
@@ -25,6 +25,8 @@
 
       <nav class="nav desktop-only">
         <a href="#converter-section" class="nav-link active">Конвертер</a>
+        <a href="#compare-section" class="nav-link">Сравнение</a>
+        <a href="#chart-section" class="nav-link">График</a>
         <a href="#history-section" class="nav-link">История переводов ↗</a>
       </nav>
 
@@ -81,7 +83,10 @@
 
           <div class="currencies-row">
             <div class="select-col">
-              <label for="from-select" class="field-label">Из какой</label>
+              <div class="label-row">
+                <label for="from-select" class="field-label">Из какой</label>
+                <button type="button" class="fav-btn" id="from-fav-btn" data-side="from" aria-pressed="false">☆</button>
+              </div>
               <div class="currency-select-card">
                 <select id="from-select" class="currency-select">
                   <option value="USD" selected>USD</option>
@@ -104,7 +109,10 @@
             </button>
 
             <div class="select-col">
-              <label for="to-select" class="field-label">В какую</label>
+              <div class="label-row">
+                <label for="to-select" class="field-label">В какую</label>
+                <button type="button" class="fav-btn" id="to-fav-btn" data-side="to" aria-pressed="false">☆</button>
+              </div>
               <div class="currency-select-card">
                 <select id="to-select" class="currency-select">
                   <option value="RUB" selected>RUB</option>
@@ -117,6 +125,11 @@
                 <span class="currency-subname" id="to-subname">Российский рубль</span>
               </div>
             </div>
+          </div>
+
+          <div class="favorites-bar">
+            <span class="favorites-title">Избранные</span>
+            <div class="chip-list" id="favorites-list"></div>
           </div>
 
           <button type="button" id="convert-btn" class="convert-btn">
@@ -144,6 +157,40 @@
       </div>
     </section>
 
+    <section class="panel-section" id="compare-section">
+      <div class="section-header">
+        <div>
+          <h2>Сравнение валют</h2>
+          <p class="history-sub" id="compare-sub">Одна сумма сразу в нескольких валютах</p>
+        </div>
+      </div>
+      <div class="chip-list compare-toggles" id="compare-toggles" role="group" aria-label="Валюты для сравнения"></div>
+      <div class="compare-grid" id="compare-grid"></div>
+    </section>
+
+    <section class="panel-section" id="chart-section">
+      <div class="section-header">
+        <div>
+          <h2>График курса</h2>
+          <p class="history-sub" id="chart-sub">1 USD в RUB</p>
+        </div>
+        <div class="period-switch" role="group" aria-label="Период графика">
+          <button type="button" class="quick-btn period-btn active" data-days="7" aria-pressed="true">7 дней</button>
+          <button type="button" class="quick-btn period-btn" data-days="30" aria-pressed="false">30 дней</button>
+        </div>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-stats" id="chart-stats"></div>
+        <div class="chart-area" id="chart-area"></div>
+        <p class="chart-note">История: Frankfurter (данные центробанков). Может немного отличаться от курса в конвертере.</p>
+        <details class="chart-table">
+          <summary>Показать таблицей</summary>
+          <div id="chart-table-body"></div>
+        </details>
+      </div>
+    </section>
+
     <section class="history-section" id="history-section">
       <div class="history-header">
         <div>
@@ -163,6 +210,6 @@
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="script (10).js"></script>
 </body>
 </html>
