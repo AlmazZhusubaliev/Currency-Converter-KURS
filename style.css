@@ -515,6 +515,54 @@ button {
   color: #7D8E89;
 }
 
+/* ===== Избранные ===== */
+.label-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.label-row .field-label { margin-bottom: 0; }
+.fav-btn { font-size: 18px; line-height: 1; color: #7D8E89; padding: 0 4px; }
+.fav-btn:hover, .fav-btn.active { color: #0E4B42; }
+.favorites-bar { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 22px; }
+.favorites-title { font-size: 13px; font-weight: 500; color: #5C6E69; padding-top: 6px; }
+.favorites-empty { font-size: 12px; color: #7D8E89; padding-top: 7px; }
+.chip-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { padding: 6px 14px; border-radius: 10px; background-color: #FFFFFF; border: 1px solid #DCE6E2; font-size: 13px; font-weight: 500; color: #5C6E69; transition: all 0.2s ease; }
+.chip:hover { border-color: #0E4B42; color: #182421; }
+.chip.active { background-color: #E2EFEA; border-color: #C3DCD2; color: #0E4B42; font-weight: 600; }
+
+/* ===== Сравнение и график ===== */
+.panel-section { margin-bottom: 44px; }
+.section-header { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+.section-header h2 { font-size: 24px; font-weight: 700; }
+.compare-toggles { margin-bottom: 16px; }
+.compare-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
+.compare-card { display: flex; flex-direction: column; gap: 6px; text-align: left; color: #182421; background-color: #FFFFFF; border: 1px solid #E3ECE8; border-radius: 16px; padding: 18px 22px; transition: border-color 0.2s ease; }
+.compare-card:hover { border-color: #0E4B42; }
+.compare-top { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; }
+.compare-value { font-size: 22px; font-weight: 700; color: #0E4B42; overflow-wrap: anywhere; }
+.compare-rate { font-size: 12px; color: #7D8E89; }
+
+.period-switch { display: flex; gap: 8px; }
+.chart-card { background-color: #FFFFFF; border: 1px solid #E3ECE8; border-radius: 22px; padding: 22px; }
+.chart-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; min-height: 45px; }
+.stat-label { display: block; font-size: 12px; color: #7D8E89; }
+.stat-value { font-size: 18px; color: #182421; }
+.chart-area { position: relative; height: 260px; }
+.chart-area svg { display: block; touch-action: pan-y; }
+.chart-gridline { stroke: #E8EFEC; stroke-width: 1; }
+.chart-axis { font-size: 11px; fill: #7D8E89; }
+.chart-line { fill: none; stroke: #117A65; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.chart-fill { fill: #117A65; opacity: 0.08; }
+.chart-cursor { stroke: #9DB5AD; stroke-width: 1; }
+.chart-dot { fill: #117A65; stroke: #FFFFFF; stroke-width: 2; }
+.chart-tooltip { position: absolute; transform: translateX(-50%); display: flex; flex-direction: column; white-space: nowrap; pointer-events: none; background-color: #0E4B42; color: #FFFFFF; border-radius: 10px; padding: 6px 12px; font-size: 13px; }
+.chart-tooltip[hidden] { display: none; }
+.chart-tooltip span { font-size: 11px; color: #CBE2DD; }
+.chart-message { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; color: #7D8E89; font-size: 14px; }
+.chart-note { font-size: 12px; color: #7D8E89; margin-top: 10px; }
+.chart-table { margin-top: 10px; font-size: 13px; color: #5C6E69; }
+.chart-table summary { cursor: pointer; }
+.chart-table table { width: 100%; max-width: 320px; margin-top: 8px; border-collapse: collapse; }
+.chart-table th, .chart-table td { text-align: left; padding: 5px 0; border-bottom: 1px solid #E8EFEC; }
+
 @media (max-width: 820px) {
   .desktop-only {
     display: none !important;
@@ -598,5 +646,17 @@ button {
   .history-grid {
     grid-template-columns: 1fr;
     gap: 12px;
+  }
+
+  .chart-card {
+    padding: 16px;
+  }
+
+  .chart-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .chart-area {
+    height: 220px;
   }
 }
