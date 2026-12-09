@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Курс — Конвертер валют</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style (6).css">
+  <link rel="shortcut icon" href="DOLLAR.png" type="image/x-icon">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#converter-section" class="logo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0E4B42" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 16l-4-4 4-4"/>
+          <path d="M3 12h18"/>
+          <path d="M17 8l4 4-4 4"/>
+        </svg>
+        <span>Курс</span>
+      </a>
+
+      <nav class="nav desktop-only">
+        <a href="#converter-section" class="nav-link active">Конвертер</a>
+        <a href="#compare-section" class="nav-link">Сравнение</a>
+        <a href="#chart-section" class="nav-link">График</a>
+        <a href="#history-section" class="nav-link">История переводов ↗</a>
+      </nav>
+
+      <div class="status-pill" id="rate-status">
+        <span class="status-dot"></span>
+        <span id="status-text">Курсы обновлены</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="page-head">
+      <div class="page-head-left">
+        <h1>Конвертер валют</h1>
+        <p>Считайте в любой валюте. Планируйте уверенно.</p>
+      </div>
+      <div class="page-head-right desktop-only">
+        <div class="meta-live">
+          <span class="status-dot"></span>
+          <strong id="live-badge-label">Актуальные курсы</strong>
+        </div>
+        <span class="meta-updated" id="last-updated-text">Обновлено сегодня</span>
+      </div>
+    </section>
+
+    <section class="converter-shell" id="converter-section">
+      <div class="converter-grid">
+        <div class="converter-form-col">
+          <h2 class="card-title">Рассчитайте обмен</h2>
+
+          <div class="field-group">
+            <label for="amount-input" class="field-label">Сумма</label>
+            <div class="amount-box" id="amount-box">
+              <input
+                type="number"
+                id="amount-input"
+                class="amount-input"
+                value="1000"
+                min="0"
+                step="any"
+                placeholder="0"
+              >
+              <span class="amount-currency-code" id="amount-code-label">USD</span>
+            </div>
+
+            <div class="quick-amounts">
+              <button type="button" class="quick-btn" data-amount="100">100</button>
+              <button type="button" class="quick-btn" data-amount="500">500</button>
+              <button type="button" class="quick-btn active" data-amount="1000">1 000</button>
+            </div>
+
+            <p class="error-hint" id="amount-error">Сумма должна быть больше 0</p>
+          </div>
+
+          <div class="currencies-row">
+            <div class="select-col">
+              <div class="label-row">
+                <label for="from-select" class="field-label">Из какой</label>
+                <button type="button" class="fav-btn" id="from-fav-btn" data-side="from" aria-pressed="false">☆</button>
+              </div>
+              <div class="currency-select-card">
+                <select id="from-select" class="currency-select">
+                  <option value="USD" selected>USD</option>
+                  <option value="EUR">EUR</option>
+                  <option value="RUB">RUB</option>
+                  <option value="KGS">KGS</option>
+                  <option value="KZT">KZT</option>
+                  <option value="GBP">GBP</option>
+                </select>
+                <span class="currency-subname" id="from-subname">Доллар США</span>
+              </div>
+            </div>
+
+            <button type="button" id="swap-btn" class="swap-btn" title="Поменять валюты местами" aria-label="Поменять валюты местами">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#182421" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 16l-4-4 4-4"/>
+                <path d="M3 12h18"/>
+                <path d="M17 8l4 4-4 4"/>
+              </svg>
+            </button>
+
+            <div class="select-col">
+              <div class="label-row">
+                <label for="to-select" class="field-label">В какую</label>
+                <button type="button" class="fav-btn" id="to-fav-btn" data-side="to" aria-pressed="false">☆</button>
+              </div>
+              <div class="currency-select-card">
+                <select id="to-select" class="currency-select">
+                  <option value="RUB" selected>RUB</option>
+                  <option value="USD">USD</option>
+                  <option value="EUR">EUR</option>
+                  <option value="KGS">KGS</option>
+                  <option value="KZT">KZT</option>
+                  <option value="GBP">GBP</option>
+                </select>
+                <span class="currency-subname" id="to-subname">Российский рубль</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="favorites-bar">
+            <span class="favorites-title">Избранные</span>
+            <div class="chip-list" id="favorites-list"></div>
+          </div>
+
+          <button type="button" id="convert-btn" class="convert-btn">
+            <span>Конвертировать</span>
+            <span class="convert-arrow">→</span>
+          </button>
+        </div>
+
+        <aside class="result-card">
+          <div>
+            <span class="result-eyebrow">РЕЗУЛЬТАТ ОБМЕНА</span>
+            <p class="result-source-line" id="result-source-line">1 000,00 USD =</p>
+            <div class="result-main-value" id="result-main-value">91 250,00 ₽</div>
+            <p class="result-target-name" id="result-target-name">Российский рубль</p>
+          </div>
+
+          <div class="result-rate-footer">
+            <div class="rate-row">
+              <span class="rate-label">Курс</span>
+              <strong class="rate-pair" id="rate-pair-text">1 USD = 91,25 RUB</strong>
+            </div>
+            <p class="rate-note" id="rate-source-note">Пересчёт через курс USD в реальном времени</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="panel-section" id="compare-section">
+      <div class="section-header">
+        <div>
+          <h2>Сравнение валют</h2>
+          <p class="history-sub" id="compare-sub">Одна сумма сразу в нескольких валютах</p>
+        </div>
+      </div>
+      <div class="chip-list compare-toggles" id="compare-toggles" role="group" aria-label="Валюты для сравнения"></div>
+      <div class="compare-grid" id="compare-grid"></div>
+    </section>
+
+    <section class="panel-section" id="chart-section">
+      <div class="section-header">
+        <div>
+          <h2>График курса</h2>
+          <p class="history-sub" id="chart-sub">1 USD в RUB</p>
+        </div>
+        <div class="period-switch" role="group" aria-label="Период графика">
+          <button type="button" class="quick-btn period-btn active" data-days="7" aria-pressed="true">7 дней</button>
+          <button type="button" class="quick-btn period-btn" data-days="30" aria-pressed="false">30 дней</button>
+        </div>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-stats" id="chart-stats"></div>
+        <div class="chart-area" id="chart-area"></div>
+        <p class="chart-note">История: Frankfurter (данные центробанков). Может немного отличаться от курса в конвертере.</p>
+        <details class="chart-table">
+          <summary>Показать таблицей</summary>
+          <div id="chart-table-body"></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="history-section" id="history-section">
+      <div class="history-header">
+        <div>
+          <h2>История переводов</h2>
+          <p class="history-sub">Сохраняется в этом браузере</p>
+        </div>
+        <button type="button" id="clear-history-btn" class="clear-history-btn">Очистить</button>
+      </div>
+
+      <div class="history-grid" id="history-grid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Курс / Просто о деньгах</span>
+    </div>
+  </footer>
+
+  <script src="script (10).js"></script>
+</body>
+</html>
