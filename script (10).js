@@ -1,6 +1,5 @@
 const API_KEY = "0cefbfb868f7240f421c5d6a";
 const EXCHANGE_API_URL = `https://v6.exchangerate-api.com/v6/${API_KEY}/latest/USD`;
-const FRANKFURTER_API_URL = "https://api.frankfurter.app";
 
 const PRIORITY_CURRENCIES = ["USD", "RUB", "EUR", "KGS", "KZT", "GBP", "CNY", "TRY", "AED", "JPY", "KRW", "UZS"];
 
