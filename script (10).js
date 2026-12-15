@@ -1,6 +1,6 @@
 const API_KEY = "0cefbfb868f7240f421c5d6a";
 const EXCHANGE_API_URL = `https://v6.exchangerate-api.com/v6/${API_KEY}/latest/USD`;
-const FRANKFURTER_API_URL = "https://api.frankfurter.app";
+const FRANKFURTER_API_URL = "https://api.frankfurter.dev/v1";
 
 const PRIORITY_CURRENCIES = ["USD", "RUB", "EUR", "KGS", "KZT", "GBP", "CNY", "TRY", "AED", "JPY", "KRW", "UZS"];
 
@@ -383,7 +383,7 @@ async function loadAndRenderChart() {
       const startStr = start.toISOString().split("T")[0];
       const endStr = end.toISOString().split("T")[0];
 
-      const res = await fetch(`${https://api.frankfurter.app}/${startStr}..${endStr}?from=${fromCode}&to=${toCode}`);
+      const res = await fetch(`${https://api.frankfurter.dev}/${startStr}..${endStr}?from=${fromCode}&to=${toCode}`);
       if (!res.ok) throw new Error("Валюта не поддерживается Frankfurter");
 
       const data = await res.json();
