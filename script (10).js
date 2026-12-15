@@ -2,6 +2,12 @@ const API_KEY = "0cefbfb868f7240f421c5d6a";
 const EXCHANGE_API_URL = `https://v6.exchangerate-api.com/v6/${API_KEY}/latest/USD`;
 const FRANKFURTER_API_URL = "https://api.frankfurter.dev/v1";
 
+const FRANKFURTER_SUPPORTED = new Set([
+  "AUD", "BGN", "BRL", "CAD", "CHF", "CNY", "CZK", "DKK", "EUR", "GBP",
+  "HKD", "HUF", "IDR", "ILS", "INR", "ISK", "JPY", "KRW", "MXN", "MYR",
+  "NOK", "NZD", "PHP", "PLN", "RON", "SEK", "SGD", "THB", "TRY", "USD", "ZAR"
+]);
+
 const PRIORITY_CURRENCIES = ["USD", "RUB", "EUR", "KGS", "KZT", "GBP", "CNY", "TRY", "AED", "JPY", "KRW", "UZS"];
 
 const CURRENCY_SYMBOLS = {
@@ -39,20 +45,36 @@ function getCurrencySymbol(code) {
   return CURRENCY_SYMBOLS[code] || code;
 }
 
+function readStorage(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function writeStorage(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+  }
+}
+
 const FALLBACK_RATES = {
   USD: 1, RUB: 83.2188, EUR: 0.9299, KGS: 87.4, KZT: 470.3116,
   GBP: 0.7776, CNY: 7.24, TRY: 34.15, AED: 3.6725, JPY: 151.8, UZS: 12850
 };
 
 let rates = { ...FALLBACK_RATES };
-let favouriteCurrencies = JSON.parse(localStorage.getItem("kurs_fav_currencies")) || [];
+let favouriteCurrencies = readStorage("kurs_fav_currencies", []);
 let comparisonPool = ["EUR", "RUB", "KGS", "KZT", "GBP"];
-let activeComparisonCodes = JSON.parse(localStorage.getItem("kurs_comp_active")) || ["EUR", "KZT", "GBP"];
+let activeComparisonCodes = readStorage("kurs_comp_active", ["EUR", "KZT", "GBP"]);
 let chartDays = 7;
 
-let historyList = JSON.parse(localStorage.getItem("kurs_history")) || [
+let historyList = readStorage("kurs_history", [
   { from: "USD", to: "RUB", amount: 1000, result: 83218.80, timeLabel: "Сегодня, 09:05" }
-];
+]);
 
 document.addEventListener("DOMContentLoaded", async () => {
   populateAllCurrencySelects();
@@ -88,9 +110,8 @@ async function loadAllWorldRates() {
       document.getElementById("last-updated-text").textContent = `Обновлено сегодня, ${hh}:${mm}`;
       return;
     }
-    throw new Error("Неверный формат API");
-  } catch (err) {
-    console.warn("Используются резервные курсы:", err);
+    throw new Error("Неверный формат ответа API");
+  } catch {
     document.getElementById("live-badge-label").textContent = "Демо-курсы";
     document.getElementById("status-text").textContent = "Демо-курсы";
   }
@@ -133,7 +154,6 @@ function setupEvents() {
     });
   });
 
-  // Ручной ввод суммы
   amountInput.addEventListener("input", () => {
     const val = parseFloat(amountInput.value);
     document.querySelectorAll(".quick-btn").forEach(b => {
@@ -191,7 +211,9 @@ function setupEvents() {
 
   document.getElementById("clear-history-btn").addEventListener("click", () => {
     historyList = [];
-    localStorage.removeItem("kurs_history");
+    try {
+      localStorage.removeItem("kurs_history");
+    } catch {}
     renderHistory();
   });
 }
@@ -216,9 +238,10 @@ function toggleFavouriteCurrency(code) {
   } else {
     favouriteCurrencies.push(code);
   }
-  localStorage.setItem("kurs_fav_currencies", JSON.stringify(favouriteCurrencies));
+  writeStorage("kurs_fav_currencies", favouriteCurrencies);
   updateStarButtons();
   renderFavouriteChips();
+  renderComparisonSection();
 }
 
 function updateStarButtons() {
@@ -307,7 +330,7 @@ function performConversion(saveToHistory) {
     });
 
     historyList = historyList.slice(0, 6);
-    localStorage.setItem("kurs_history", JSON.stringify(historyList));
+    writeStorage("kurs_history", historyList);
     renderHistory();
   }
 }
@@ -318,7 +341,6 @@ function renderComparisonSection() {
 
   document.getElementById("comparison-subtitle").textContent = `${formatNumber(amount)} ${fromCode} в выбранных валютах`;
 
-  // Объединяем базовые валюты сравнения с избранными пользователем
   const combinedPool = Array.from(new Set([...comparisonPool, ...favouriteCurrencies]));
 
   const chipsEl = document.getElementById("comparison-chips");
@@ -357,7 +379,7 @@ function toggleComparisonCode(code) {
   } else {
     activeComparisonCodes.push(code);
   }
-  localStorage.setItem("kurs_comp_active", JSON.stringify(activeComparisonCodes));
+  writeStorage("kurs_comp_active", activeComparisonCodes);
   renderComparisonSection();
 }
 
@@ -374,7 +396,7 @@ async function loadAndRenderChart() {
 
   if (fromCode === toCode) {
     points = generateFlatPoints(chartDays, 1);
-  } else {
+  } else if (FRANKFURTER_SUPPORTED.has(fromCode) && FRANKFURTER_SUPPORTED.has(toCode)) {
     try {
       const end = new Date();
       const start = new Date();
@@ -383,29 +405,29 @@ async function loadAndRenderChart() {
       const startStr = start.toISOString().split("T")[0];
       const endStr = end.toISOString().split("T")[0];
 
-      const res = await fetch(`${https://api.frankfurter.dev}/${startStr}..${endStr}?from=${fromCode}&to=${toCode}`);
-      if (!res.ok) throw new Error("Валюта не поддерживается Frankfurter");
-
-      const data = await res.json();
-      if (data && data.rates) {
-        points = Object.entries(data.rates).map(([dateStr, obj]) => ({
-          date: dateStr,
-          value: obj[toCode]
-        }));
-        isBankHistory = points.length >= 2;
+      const res = await fetch(`${FRANKFURTER_API_URL}/${startStr}..${endStr}?base=${fromCode}&symbols=${toCode}`);
+      if (res.ok) {
+        const data = await res.json();
+        if (data && data.rates) {
+          points = Object.entries(data.rates).map(([dateStr, obj]) => ({
+            date: dateStr,
+            value: obj[toCode]
+          }));
+          isBankHistory = points.length >= 2;
+        }
       }
     } catch {
       isBankHistory = false;
     }
+  }
 
-    if (!isBankHistory) {
-      points = generateEstimatedPoints(chartDays, currentUnitRate);
-    }
+  if (!isBankHistory && fromCode !== toCode) {
+    points = generateEstimatedPoints(chartDays, currentUnitRate);
   }
 
   document.getElementById("chart-footnote").textContent = isBankHistory
     ? "История: Frankfurter (данные центробанков). Может немного отличаться от курса в конвертере."
-    : "Динамика построена на основе актуального курса ExchangeRate-API (для валют вне базы ЕЦБ).";
+    : "Динамика построена на основе актуального курса ExchangeRate-API.";
 
   renderChartMetricsAndSVG(points);
 }
@@ -457,7 +479,6 @@ function renderChartMetricsAndSVG(points) {
   document.getElementById("metric-min").textContent = formatNumber(minVal);
   document.getElementById("metric-max").textContent = formatNumber(maxVal);
 
-  // Таблица под графиком
   document.getElementById("chart-table-body").innerHTML = [...points].reverse().map(p => `
     <tr>
       <td>${formatShortDate(p.date)}</td>
