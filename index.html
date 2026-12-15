@@ -3,12 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Курс — Конвертер валют</title>
+  <title>Курс — Конвертер всех валют мира</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style (6).css">
-  <link rel="shortcut icon" href="DOLLAR.png" type="image/x-icon">
 </head>
 <body>
 
@@ -25,14 +24,14 @@
 
       <nav class="nav desktop-only">
         <a href="#converter-section" class="nav-link active">Конвертер</a>
-        <a href="#compare-section" class="nav-link">Сравнение</a>
+        <a href="#comparison-section" class="nav-link">Сравнение</a>
         <a href="#chart-section" class="nav-link">График</a>
         <a href="#history-section" class="nav-link">История переводов ↗</a>
       </nav>
 
       <div class="status-pill" id="rate-status">
         <span class="status-dot"></span>
-        <span id="status-text">Курсы обновлены</span>
+        <span id="status-text">Актуальные курсы</span>
       </div>
     </div>
   </header>
@@ -48,7 +47,7 @@
           <span class="status-dot"></span>
           <strong id="live-badge-label">Актуальные курсы</strong>
         </div>
-        <span class="meta-updated" id="last-updated-text">Обновлено сегодня</span>
+        <span class="meta-updated" id="last-updated-text">Обновлено сегодня, 09:10</span>
       </div>
     </section>
 
@@ -83,19 +82,12 @@
 
           <div class="currencies-row">
             <div class="select-col">
-              <div class="label-row">
+              <div class="select-label-row">
                 <label for="from-select" class="field-label">Из какой</label>
-                <button type="button" class="fav-btn" id="from-fav-btn" data-side="from" aria-pressed="false">☆</button>
+                <button type="button" id="fav-from-btn" class="star-toggle-btn" title="Добавить исходную валюту в избранное">☆</button>
               </div>
               <div class="currency-select-card">
-                <select id="from-select" class="currency-select">
-                  <option value="USD" selected>USD</option>
-                  <option value="EUR">EUR</option>
-                  <option value="RUB">RUB</option>
-                  <option value="KGS">KGS</option>
-                  <option value="KZT">KZT</option>
-                  <option value="GBP">GBP</option>
-                </select>
+                <select id="from-select" class="currency-select"></select>
                 <span class="currency-subname" id="from-subname">Доллар США</span>
               </div>
             </div>
@@ -109,27 +101,22 @@
             </button>
 
             <div class="select-col">
-              <div class="label-row">
+              <div class="select-label-row">
                 <label for="to-select" class="field-label">В какую</label>
-                <button type="button" class="fav-btn" id="to-fav-btn" data-side="to" aria-pressed="false">☆</button>
+                <button type="button" id="fav-to-btn" class="star-toggle-btn" title="Добавить целевую валюту в избранное">☆</button>
               </div>
               <div class="currency-select-card">
-                <select id="to-select" class="currency-select">
-                  <option value="RUB" selected>RUB</option>
-                  <option value="USD">USD</option>
-                  <option value="EUR">EUR</option>
-                  <option value="KGS">KGS</option>
-                  <option value="KZT">KZT</option>
-                  <option value="GBP">GBP</option>
-                </select>
+                <select id="to-select" class="currency-select"></select>
                 <span class="currency-subname" id="to-subname">Российский рубль</span>
               </div>
             </div>
           </div>
 
-          <div class="favorites-bar">
-            <span class="favorites-title">Избранные</span>
-            <div class="chip-list" id="favorites-list"></div>
+          <div class="favourites-bar">
+            <span class="fav-bar-label">Избранные</span>
+            <div class="fav-chips-wrap" id="fav-chips-wrap">
+              <span class="fav-bar-hint">Нажмите ☆ над валютой, чтобы добавить её сюда</span>
+            </div>
           </div>
 
           <button type="button" id="convert-btn" class="convert-btn">
@@ -142,51 +129,86 @@
           <div>
             <span class="result-eyebrow">РЕЗУЛЬТАТ ОБМЕНА</span>
             <p class="result-source-line" id="result-source-line">1 000,00 USD =</p>
-            <div class="result-main-value" id="result-main-value">91 250,00 ₽</div>
+            <div class="result-main-value" id="result-main-value">83 218,80 ₽</div>
             <p class="result-target-name" id="result-target-name">Российский рубль</p>
           </div>
 
           <div class="result-rate-footer">
             <div class="rate-row">
               <span class="rate-label">Курс</span>
-              <strong class="rate-pair" id="rate-pair-text">1 USD = 91,25 RUB</strong>
+              <strong class="rate-pair" id="rate-pair-text">1 USD = 83,2188 RUB</strong>
             </div>
-            <p class="rate-note" id="rate-source-note">Пересчёт через курс USD в реальном времени</p>
+            <p class="rate-note" id="rate-source-note">Пересчёт через курс USD по данным ExchangeRate-API</p>
           </div>
         </aside>
       </div>
     </section>
 
-    <section class="panel-section" id="compare-section">
-      <div class="section-header">
+    <section class="comparison-section" id="comparison-section">
+      <div class="section-top-row">
         <div>
           <h2>Сравнение валют</h2>
-          <p class="history-sub" id="compare-sub">Одна сумма сразу в нескольких валютах</p>
+          <p class="section-sub" id="comparison-subtitle">1 000,00 USD в выбранных валютах</p>
         </div>
       </div>
-      <div class="chip-list compare-toggles" id="compare-toggles" role="group" aria-label="Валюты для сравнения"></div>
-      <div class="compare-grid" id="compare-grid"></div>
+
+      <div class="comparison-chips" id="comparison-chips"></div>
+
+      <div class="comparison-cards-grid" id="comparison-cards-grid"></div>
     </section>
 
-    <section class="panel-section" id="chart-section">
-      <div class="section-header">
+    <!-- ГРАФИК КУРСА -->
+    <section class="chart-section" id="chart-section">
+      <div class="chart-section-head">
         <div>
           <h2>График курса</h2>
-          <p class="history-sub" id="chart-sub">1 USD в RUB</p>
+          <p class="section-sub" id="chart-subtitle">1 USD в RUB за 7 дней</p>
         </div>
-        <div class="period-switch" role="group" aria-label="Период графика">
-          <button type="button" class="quick-btn period-btn active" data-days="7" aria-pressed="true">7 дней</button>
-          <button type="button" class="quick-btn period-btn" data-days="30" aria-pressed="false">30 дней</button>
+        <div class="chart-period-btns">
+          <button type="button" class="period-btn active" data-days="7">7 дней</button>
+          <button type="button" class="period-btn" data-days="30">30 дней</button>
         </div>
       </div>
 
       <div class="chart-card">
-        <div class="chart-stats" id="chart-stats"></div>
-        <div class="chart-area" id="chart-area"></div>
-        <p class="chart-note">История: Frankfurter (данные центробанков). Может немного отличаться от курса в конвертере.</p>
-        <details class="chart-table">
+        <div class="chart-metrics-row">
+          <div class="chart-metric">
+            <span>Последний</span>
+            <strong id="metric-last">82,85</strong>
+          </div>
+          <div class="chart-metric">
+            <span>Изменение</span>
+            <strong id="metric-change" class="change-down">▼ -0,49%</strong>
+          </div>
+          <div class="chart-metric">
+            <span>Минимум</span>
+            <strong id="metric-min">82,44</strong>
+          </div>
+          <div class="chart-metric">
+            <span>Максимум</span>
+            <strong id="metric-max">83,26</strong>
+          </div>
+        </div>
+
+        <div class="svg-chart-wrap" id="svg-chart-wrap"></div>
+
+        <p class="chart-footnote" id="chart-footnote">
+          История: Frankfurter (данные центробанков). Может немного отличаться от курса в конвертере.
+        </p>
+
+        <details class="chart-table-details">
           <summary>Показать таблицей</summary>
-          <div id="chart-table-body"></div>
+          <div class="chart-table-scroll">
+            <table class="history-rate-table">
+              <thead>
+                <tr>
+                  <th>Дата</th>
+                  <th id="table-pair-col">Курс (1 USD → RUB)</th>
+                </tr>
+              </thead>
+              <tbody id="chart-table-body"></tbody>
+            </table>
+          </div>
         </details>
       </div>
     </section>
@@ -206,7 +228,7 @@
 
   <footer class="footer">
     <div class="container footer-inner">
-      <span>Курс / Просто о деньгах</span>
+      <span>Курс / Конвертер всех валют мира</span>
     </div>
   </footer>
 
